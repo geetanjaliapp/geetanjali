@@ -17,7 +17,7 @@
   "dependencies": {
     "@sentry/react": "^10.69.0",
     "@tanstack/react-virtual": "^3.14.13",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
     "obscenity": "^0.4.6",
     "react": "^19.3.0",
