@@ -7,7 +7,7 @@
 # ==========================================
 # Stage 1: Frontend Build
 # ==========================================
-FROM node:24-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 AS builder
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS builder
 
 # Build args for Vite environment variables (baked into bundle)
 ARG VITE_API_URL=http://localhost:8000
@@ -37,7 +37,7 @@ ENV VITE_UMAMI_WEBSITE_ID=$VITE_UMAMI_WEBSITE_ID
 RUN npm run build
 
 # Production stage - using nginx:alpine with non-root configuration
-FROM nginx:1.31-alpine@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11
+FROM nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 
 # Copy built files from builder
 COPY --from=builder /app/dist /usr/share/nginx/html
